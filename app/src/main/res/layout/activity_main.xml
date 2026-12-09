@@ -86,7 +86,7 @@
                         android:paddingBottom="8dp"
                         android:text="Senin için"
                         android:textColor="@color/beyaz"
-                        android:textSize="13sp" />
+                        android:textSize="14sp" />
 
                     <TextView
                         android:id="@+id/temel_bilgiler"
@@ -103,7 +103,7 @@
                         android:paddingBottom="8dp"
                         android:text="Temel bilgiler"
                         android:textColor="@color/yazi_ana"
-                        android:textSize="13sp" />
+                        android:textSize="14sp" />
 
                     <TextView
                         android:id="@+id/kompozisyon"
@@ -119,7 +119,7 @@
                         android:paddingBottom="8dp"
                         android:text="Kompozisyon"
                         android:textColor="@color/yazi_ana"
-                        android:textSize="13sp" />
+                        android:textSize="14sp" />
                 </LinearLayout>
             </HorizontalScrollView>
 

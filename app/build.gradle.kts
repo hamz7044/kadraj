@@ -2,6 +2,8 @@ plugins {
     alias(libs.plugins.android.application)
 }
 
+layout.buildDirectory.set(file("${rootDir}/.gradle/build/app"))
+
 android {
     namespace = "com.example.kadraj"
     compileSdk {

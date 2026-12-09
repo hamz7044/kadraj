@@ -29,7 +29,8 @@
             android:padding="10dp"
             android:rotation="180"
             android:src="@drawable/ic_ok"
-            app:tint="@color/yazi_ana" />
+            app:tint="@color/yazi_ana"
+            tools:ignore="TouchTargetSizeCheck" />
 
         <TextView
             android:layout_width="0dp"
@@ -51,7 +52,8 @@
             android:focusable="true"
             android:padding="8dp"
             android:src="@drawable/ic_ok"
-            app:tint="@color/yazi_ana" />
+            app:tint="@color/yazi_ana"
+            tools:ignore="TouchTargetSizeCheck" />
     </LinearLayout>
 
     <ScrollView

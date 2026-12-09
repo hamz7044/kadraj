@@ -85,7 +85,7 @@
                 android:fontFamily="@font/inter"
                 android:gravity="center"
                 android:lineSpacingExtra="2dp"
-                android:text="Her karede bir adım ileri.\nŞimdi öğrendiklerini deneme zamanı."
+                android:text="Şimdi öğrendiklerini deneme zamanı."
                 android:textColor="@color/yazi_soluk"
                 android:textSize="14sp" />
 
@@ -101,7 +101,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/inter_semibold"
-                    android:text="KOMPOZİSYON · TAMAMLANDI"
+                    android:text="KOMPOZİSYON TAMAMLANDI"
                     android:textColor="@color/yazi_soluk"
                     android:textSize="11sp" />
 
