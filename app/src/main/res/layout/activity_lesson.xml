@@ -58,6 +58,7 @@
             android:paddingEnd="20dp"
             android:paddingBottom="24dp">
             <TextView
+                android:id="@+id/ders_kategori"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
@@ -67,6 +68,7 @@
                 android:textSize="11sp" />
 
             <TextView
+                android:id="@+id/ders_baslik"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
@@ -90,6 +92,7 @@
                     app:tint="@color/yazi_ana" />
 
                 <TextView
+                    android:id="@+id/ders_sure"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
@@ -108,14 +111,16 @@
                 app:cardElevation="0dp">
 
                 <ImageView
+                    android:id="@+id/ders_gorsel"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:contentDescription="Üçte bir kuralı ızgara görseli"
                     android:scaleType="centerCrop"
-                    android:src="@drawable/ucte_bir" />
+                    android:src="@drawable/ucte_bir_kurali" />
             </androidx.cardview.widget.CardView>
 
             <TextView
+                android:id="@+id/ders_gorsel_aciklama"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
@@ -125,6 +130,7 @@
                 android:textSize="11sp" />
 
             <TextView
+                android:id="@+id/ders_alt_baslik"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
@@ -134,6 +140,7 @@
                 android:textSize="20sp" />
 
             <TextView
+                android:id="@+id/ders_paragraf"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
@@ -174,6 +181,7 @@
                         android:textSize="14sp" />
 
                     <TextView
+                        android:id="@+id/ders_ipucu"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
@@ -216,6 +224,52 @@
                     app:tint="@color/yazi_ana" />
             </LinearLayout>
 
+
+            <LinearLayout
+                android:id="@+id/yakinda_kart"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_kart"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="16dp"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_daire_vurgu"
+                    android:contentDescription="Yakında"
+                    android:padding="9dp"
+                    android:src="@drawable/ic_saat"
+                    app:tint="@color/yazi_ana" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/inter_semibold"
+                        android:text="Yakında geliyor"
+                        android:textColor="@color/yazi_ana"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="@font/inter"
+                        android:text="Bu dersin okuma sayfaları hazırlanıyor."
+                        android:textColor="@color/yazi_soluk"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </LinearLayout>
         </LinearLayout>
     </ScrollView>
 

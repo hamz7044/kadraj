@@ -148,7 +148,7 @@
                             android:layout_height="match_parent"
                             android:contentDescription="Üçte bir kuralı görseli"
                             android:scaleType="centerCrop"
-                            android:src="@drawable/ucte_bir" />
+                            android:src="@drawable/ucte_bir_kurali" />
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -528,7 +528,7 @@
                             android:layout_height="match_parent"
                             android:contentDescription="Üçte bir kuralı görseli"
                             android:scaleType="centerCrop"
-                            android:src="@drawable/ucte_bir_onizleme" />
+                            android:src="@drawable/ucte_bir_kurali" />
                     </androidx.cardview.widget.CardView>
 
                     <TextView
@@ -571,7 +571,7 @@
                             android:layout_height="match_parent"
                             android:contentDescription="Yönlendirici çizgiler görseli"
                             android:scaleType="centerCrop"
-                            android:src="@drawable/yonlendirici_cizgiler_onizleme" />
+                            android:src="@drawable/yonlendirici_cizgiler" />
                     </androidx.cardview.widget.CardView>
 
                     <TextView

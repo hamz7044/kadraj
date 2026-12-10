@@ -29,7 +29,7 @@ public class LessonContent1Activity extends AppCompatActivity {
                 @Override
                 public void onAnimationEnd(Animator animation) {
                     v.setEnabled(true);
-                    Surfing.ac(LessonContent1Activity.this, LessonContent2Activity.class);
+                    Surfing.ileri(LessonContent1Activity.this, LessonContent2Activity.class);
                 }
             });
             anim.start();

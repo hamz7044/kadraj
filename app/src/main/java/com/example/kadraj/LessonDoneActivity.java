@@ -13,9 +13,9 @@ public class LessonDoneActivity extends AppCompatActivity {
         Surfing.hazirla(this);
 
         findViewById(R.id.tekrar_oku).setOnClickListener(v ->
-                Surfing.menu(this, LessonContent1Activity.class));
+                Surfing.menu(this, LessonActivity.class));
 
         findViewById(R.id.ders_rehberine_don).setOnClickListener(v ->
-                Surfing.menu(this, LessonActivity.class));
+                Surfing.menu(this, GuideActivity.class));
     }
 }

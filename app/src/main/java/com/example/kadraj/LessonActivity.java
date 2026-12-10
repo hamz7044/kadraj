@@ -1,11 +1,9 @@
 package com.example.kadraj;
 
-import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -17,24 +15,32 @@ public class LessonActivity extends AppCompatActivity {
         setContentView(R.layout.activity_lesson);
         Surfing.hazirla(this);
 
-        boolean hazir = getIntent().getBooleanExtra("hazir", true);
+        int index = getIntent().getIntExtra("ders", 0);
+        if (index < 0 || index >= Lesson.TUMU.length) {
+            index = 0;
+        }
+        Lesson d = Lesson.TUMU[index];
+
+        ((TextView) findViewById(R.id.ders_kategori)).setText(d.kategori);
+        ((TextView) findViewById(R.id.ders_baslik)).setText(d.baslik);
+        ((TextView) findViewById(R.id.ders_sure)).setText(d.sure);
+        ((ImageView) findViewById(R.id.ders_gorsel)).setImageResource(d.gorsel);
+        ((TextView) findViewById(R.id.ders_gorsel_aciklama)).setText(d.gorselAciklama);
+        ((TextView) findViewById(R.id.ders_alt_baslik)).setText(d.altBaslik);
+        ((TextView) findViewById(R.id.ders_paragraf)).setText(d.paragraf);
+        ((TextView) findViewById(R.id.ders_ipucu)).setText(d.ipucu);
 
         View buton = findViewById(R.id.okumaya_basla);
+        View yakinda = findViewById(R.id.yakinda_kart);
 
-        if (hazir) {
-            buton.setOnClickListener(v -> Surfing.ac(this, LessonContent1Activity.class));
+        if (d.hazir) {
+            buton.setVisibility(View.VISIBLE);
+            yakinda.setVisibility(View.GONE);
+            buton.setOnClickListener(v -> Surfing.ileri(this, LessonContent1Activity.class));
         } else {
-            // Ders hazır değil: buton beyaz ve gri görünür
-            TextView yazi = findViewById(R.id.okumaya_basla_yazi);
-            ImageView ok = findViewById(R.id.okumaya_basla_ok);
-            int gri = getColor(R.color.pasif_yazi);
-
-            buton.setBackgroundResource(R.drawable.bg_buton_pasif);
-            yazi.setTextColor(gri);
-            ok.setImageTintList(ColorStateList.valueOf(gri));
-
-            buton.setOnClickListener(v ->
-                    Toast.makeText(this, "Bu ders yakında eklenecek", Toast.LENGTH_SHORT).show());
+            // Okuma sayfası hazır değil: buton yerine "Yakında" kutusu görünür
+            buton.setVisibility(View.GONE);
+            yakinda.setVisibility(View.VISIBLE);
         }
     }
 }

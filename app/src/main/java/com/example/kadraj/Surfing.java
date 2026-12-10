@@ -10,10 +10,24 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class Surfing {
 
-    // Normal geçiş: yeni ekranı üstüne açar (geri tuşu bir önceki ekrana döner)
+    // Normal geçiş: yeni ekranı açar (geri tuşu bir önceki ekrana döner)
     public static void ac(Activity a, Class<?> hedef) {
         a.startActivity(new Intent(a, hedef));
         a.overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
+    }
+
+    // Belirli bir dersin sayfasını açar (index: Ders.TUMU içindeki sıra)
+    public static void ders(Activity a, int index) {
+        Intent intent = new Intent(a, LessonActivity.class);
+        intent.putExtra("ders", index);
+        a.startActivity(intent);
+        a.overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
+    }
+
+    // İleri geçiş: yeni ekran sağdan kayarak gelir
+    public static void ileri(Activity a, Class<?> hedef) {
+        a.startActivity(new Intent(a, hedef));
+        a.overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
     }
 
     // Menü geçişi: hedef ekran zaten açıksa ona döner, üstündekileri kapatır
@@ -38,12 +52,13 @@ public class Surfing {
         kenarBosluk(a);
 
         View geri = a.findViewById(R.id.geri);
-        if (geri != null) {
-            geri.setOnClickListener(v -> a.finish());
-        }
+        geri.setOnClickListener(v -> {
+            a.finish();
+            a.overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right);
+        });
 
         a.findViewById(R.id.kesfet).setOnClickListener(v -> menu(a, MainActivity.class));
-        a.findViewById(R.id.rehber).setOnClickListener(v -> menu(a, LessonActivity.class));
+        a.findViewById(R.id.rehber).setOnClickListener(v -> menu(a, GuideActivity.class));
         a.findViewById(R.id.pratik).setOnClickListener(v -> menu(a, TaskActivity.class));
     }
 }

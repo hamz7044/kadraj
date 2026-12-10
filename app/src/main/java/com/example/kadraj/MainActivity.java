@@ -1,6 +1,5 @@
 package com.example.kadraj;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ScrollView;
@@ -42,30 +41,23 @@ public class MainActivity extends AppCompatActivity {
         findViewById(R.id.logo).setOnClickListener(v -> anaSayfa());
         findViewById(R.id.kesfet).setOnClickListener(v -> anaSayfa());
 
-        // Hazır olan ders (Üçte bir kuralı)
-        dersBagla(R.id.haftanin_rehberi, true);
-        dersBagla(R.id.komp1, true);
-        dersBagla(R.id.tumunu_gor, true);
+        // Her kart kendi dersini açar (sayı = Ders.TUMU içindeki sıra)
+        dersBagla(R.id.haftanin_rehberi, 4); // Üçte bir kuralı
+        dersBagla(R.id.komp1, 4);            // Üçte bir kuralı
+        dersBagla(R.id.komp2, 5);            // Yönlendirici çizgiler
+        dersBagla(R.id.temel_ders1, 3);      // Pozlama üçgeni
+        dersBagla(R.id.ders1, 0);            // Pozlamayı anla
+        dersBagla(R.id.ders2, 1);            // Işığı tanı
+        dersBagla(R.id.ders3, 2);            // Netliği kontrol et
 
-        // Henüz hazır olmayan dersler (ders sayfası açılır, buton pasif görünür)
-        dersBagla(R.id.temel_ders1, false);
-        dersBagla(R.id.ders1, false);
-        dersBagla(R.id.ders2, false);
-        dersBagla(R.id.ders3, false);
-        dersBagla(R.id.komp2, false);
-
-        // Alt menü
-        findViewById(R.id.rehber).setOnClickListener(v -> Surfing.menu(this, LessonActivity.class));
+        // Tümünü gör ve Rehber: tüm dersler listesi
+        findViewById(R.id.tumunu_gor).setOnClickListener(v -> Surfing.ac(this, GuideActivity.class));
+        findViewById(R.id.rehber).setOnClickListener(v -> Surfing.menu(this, GuideActivity.class));
         findViewById(R.id.pratik).setOnClickListener(v -> Surfing.menu(this, TaskActivity.class));
     }
 
-    private void dersBagla(int id, boolean hazir) {
-        findViewById(id).setOnClickListener(v -> {
-            Intent intent = new Intent(this, LessonActivity.class);
-            intent.putExtra("hazir", hazir);
-            startActivity(intent);
-            overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
-        });
+    private void dersBagla(int viewId, int dersIndex) {
+        findViewById(viewId).setOnClickListener(v -> Surfing.ders(this, dersIndex));
     }
 
     private void kategoriGoster(int secilen) {

@@ -13,6 +13,6 @@ public class LessonContent2Activity extends AppCompatActivity {
         Surfing.hazirla(this);
 
         findViewById(R.id.ileri).setOnClickListener(v ->
-                Surfing.ac(this, LessonDoneActivity.class));
+                Surfing.ileri(this, LessonDoneActivity.class));
     }
 }
